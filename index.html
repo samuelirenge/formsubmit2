@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeRest - Help Us Help You</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    
+    <style>
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(60px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(3deg); }
+        }
+
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(20px) rotate(-3deg); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes pulseHeart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes successBounce {
+            0% { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+            60% { transform: scale(1.05) rotate(2deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        @keyframes confettiDrop {
+            0% { transform: translateY(-100px) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(750px) rotate(720deg) scale(0.3); opacity: 0; }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        @keyframes slideDown {
+            0% { opacity: 0; transform: translateY(-40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 8px 0 #1a0729, 0 8px 30px rgba(123, 75, 158, 0.3); }
+            50% { box-shadow: 0 8px 0 #1a0729, 0 8px 60px rgba(123, 75, 158, 0.6); }
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        /* ===== BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fdf6f0 0%, #f5e6f0 25%, #e8d5f0 55%, #dcc8e8 80%, #c4b0d8 100%);
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
+            min-height: 100vh;
+            padding: 24px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ===== DECORATIVE ELEMENTS ===== */
+        .bg-heart {
+            position: fixed;
+            font-size: 60px;
+            opacity: 0.06;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bg-heart:nth-child(1) { top: 5%; left: 3%; font-size: 100px; animation: float 8s ease-in-out infinite; animation-delay: 0s; }
+        .bg-heart:nth-child(2) { bottom: 8%; right: 5%; font-size: 120px; animation: floatReverse 10s ease-in-out infinite; animation-delay: 2s; }
+        .bg-heart:nth-child(3) { top: 35%; right: 2%; font-size: 70px; animation: float 7s ease-in-out infinite; animation-delay: 4s; }
+        .bg-heart:nth-child(4) { bottom: 25%; left: 3%; font-size: 85px; animation: floatReverse 9s ease-in-out infinite; animation-delay: 1s; }
+        .bg-heart:nth-child(5) { top: 60%; left: 8%; font-size: 55px; animation: float 6s ease-in-out infinite; animation-delay: 3s; }
+        .bg-heart:nth-child(6) { top: 15%; right: 15%; font-size: 45px; animation: floatReverse 7s ease-in-out infinite; animation-delay: 5s; }
+
+        .bg-circle {
+            position: fixed;
+            border-radius: 50%;
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bg-circle:nth-child(7) {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #9b6fc0, transparent);
+            top: -150px;
+            right: -150px;
+            animation: float 12s ease-in-out infinite;
+        }
+        .bg-circle:nth-child(8) {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #e8b4d4, transparent);
+            bottom: -100px;
+            left: -100px;
+            animation: floatReverse 14s ease-in-out infinite;
+        }
+        .bg-circle:nth-child(9) {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, #b48ad4, transparent);
+            top: 50%;
+            right: 5%;
+            animation: float 10s ease-in-out infinite;
+            animation-delay: 3s;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 740px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(25px);
+            border-radius: 56px;
+            padding: 50px 46px;
+            box-shadow: 0 40px 100px rgba(80, 40, 110, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s cubic-bezier(0.22, 1, 0.36, 1);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 58px;
+            background: linear-gradient(135deg, #9b6fc0, #e8b4d4, #7b4b9e, #dcc8e8);
+            background-size: 300% 300%;
+            animation: gradientMove 6s ease infinite;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header .logo-icon {
+            font-size: 72px;
+            display: block;
+            animation: heartbeat 2s ease-in-out infinite;
+            margin-bottom: 8px;
+        }
+
+        .header h1 {
+            font-size: 34px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #2d0d42, #7b4b9e, #b48ad4);
+            background-size: 200% 200%;
+            animation: gradientMove 4s ease infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .header .sub {
+            font-size: 16px;
+            color: #6f4f84;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .header .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e8daf5;
+            border-radius: 10px;
+            margin-top: 20px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .header .progress-bar .fill {
+            height: 100%;
+            background: linear-gradient(90deg, #7b4b9e, #b48ad4, #d4a0e8, #7b4b9e);
+            background-size: 300% auto;
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: shimmer 3s linear infinite;
+        }
+
+        /* ===== MESSAGE BOX ===== */
+        .message-box {
+            background: linear-gradient(135deg, #faf0fc, #f5e6fa, #efe4f7);
+            border-radius: 30px;
+            padding: 30px 32px;
+            margin-bottom: 34px;
+            border-left: 6px solid #9b6fc0;
+            border: 2px solid #e8daf5;
+            box-shadow: 0 4px 25px rgba(123, 75, 158, 0.08);
+            position: relative;
+            overflow: hidden;
+            animation: slideDown 0.9s ease-out;
+        }
+
+        .message-box::before {
+            content: '💜';
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            font-size: 60px;
+            opacity: 0.08;
+        }
+
+        .message-box::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(155, 111, 192, 0.05), transparent);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .message-box p {
+            font-size: 15.5px;
+            line-height: 1.9;
+            color: #2d1b3d;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .message-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .message-box .highlight {
+            background: linear-gradient(135deg, #7b4b9e, #b48ad4);
+            color: white;
+            padding: 2px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            font-size: 14px;
+            box-shadow: 0 2px 10px rgba(123, 75, 158, 0.2);
+        }
+
+        .message-box .emoji-big {
+            font-size: 28px;
+            display: inline-block;
+        }
+
+        .message-box .signature {
+            font-style: italic;
+            color: #4a2e5e;
+            font-weight: 600;
+            margin-top: 10px;
+            padding-top: 14px;
+            border-top: 2px dashed #e8daf5;
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: #2d0d42;
+            margin: 32px 0 18px 0;
+            padding: 12px 0 12px 20px;
+            border-left: 6px solid #9b6fc0;
+            background: linear-gradient(90deg, #f7f0fc, transparent);
+            border-radius: 0 16px 16px 0;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+        }
+
+        .section-title .icon {
+            font-size: 26px;
+        }
+
+        .section-title .badge-count {
+            margin-left: auto;
+            background: #2d0d42;
+            color: white;
+            font-size: 12px;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* ===== FORM GROUPS ===== */
+        .form-group {
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.05s; }
+        .form-group:nth-child(2) { animation-delay: 0.08s; }
+        .form-group:nth-child(3) { animation-delay: 0.11s; }
+        .form-group:nth-child(4) { animation-delay: 0.14s; }
+        .form-group:nth-child(5) { animation-delay: 0.17s; }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 15px;
+            color: #1f0f2e;
+            margin-bottom: 6px;
+        }
+
+        label .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #7b4b9e, #b48ad4);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: 700;
+            margin-right: 10px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 10px rgba(123, 75, 158, 0.2);
+        }
+
+        label .required {
+            color: #e74c6f;
+            margin-left: 4px;
+        }
+
+        .hint {
+            display: block;
+            font-weight: 400;
+            font-size: 13px;
+            color: #6f4f84;
+            margin-top: 5px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid #e2d0ee;
+            border-radius: 22px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            background: white;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            color: #1a0b24;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #9b6fc0;
+            box-shadow: 0 0 0 8px rgba(123, 75, 158, 0.1);
+            transform: translateY(-3px) scale(1.01);
+        }
+
+        input:hover,
+        select:hover,
+        textarea:hover {
+            border-color: #b48ad4;
+            transform: translateY(-1px);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+            line-height: 1.7;
+        }
+
+        textarea::placeholder {
+            color: #b0a0bc;
+            font-size: 14px;
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%237b4b9e' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            padding-right: 48px;
+            cursor: pointer;
+        }
+
+        /* ===== FAMILY SIZE GROUP ===== */
+        .family-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .family-group .sub-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #6f4f84;
+            margin-bottom: 2px;
+            display: block;
+        }
+
+        .family-group input {
+            padding: 12px 16px;
+        }
+
+        @media (max-width: 500px) {
+            .family-group {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+
+        /* ===== RADIO / CHECKBOX GROUPS ===== */
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            background: linear-gradient(135deg, #f7f0fc, #f0e6f7);
+            padding: 16px 20px;
+            border-radius: 22px;
+            margin-top: 4px;
+            border: 1px solid #e8daf5;
+            transition: all 0.3s ease;
+        }
+
+        .radio-group:hover,
+        .checkbox-group:hover {
+            border-color: #b48ad4;
+            box-shadow: 0 4px 25px rgba(123, 75, 158, 0.08);
+        }
+
+        .radio-group label,
+        .checkbox-group label {
+            font-weight: 400;
+            font-size: 14.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            color: #1f0f2e;
+            margin: 0;
+            padding: 4px 12px;
+            border-radius: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .radio-group label:hover,
+        .checkbox-group label:hover {
+            background: rgba(123, 75, 158, 0.08);
+            transform: translateX(4px);
+        }
+
+        .radio-group input[type="radio"],
+        .checkbox-group input[type="checkbox"] {
+            width: 19px;
+            height: 19px;
+            accent-color: #7b4b9e;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.2s ease;
+        }
+
+        .radio-group input[type="radio"]:checked,
+        .checkbox-group input[type="checkbox"]:checked {
+            transform: scale(1.15);
+        }
+
+        /* ===== CORE QUESTIONS - HIGHLIGHTED ===== */
+        .core-question {
+            background: linear-gradient(135deg, #faf0fc, #f0e6f7, #efe4f7);
+            border: 2px solid #d4b8e8;
+            border-radius: 26px;
+            padding: 22px 24px;
+            margin-bottom: 24px;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            box-shadow: 0 4px 20px rgba(123, 75, 158, 0.06);
+        }
+
+        .core-question::before {
+            content: '✨';
+            position: absolute;
+            top: -12px;
+            right: -8px;
+            font-size: 24px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .core-question:hover {
+            box-shadow: 0 8px 40px rgba(123, 75, 158, 0.15);
+            transform: translateY(-3px);
+            border-color: #9b6fc0;
+        }
+
+        .core-question label {
+            font-size: 17px;
+            font-weight: 700;
+            color: #2d0d42;
+        }
+
+        .core-question label .question-number {
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            font-size: 17px;
+            background: linear-gradient(135deg, #7b4b9e, #b48ad4);
+            box-shadow: 0 2px 15px rgba(123, 75, 158, 0.3);
+        }
+
+        .core-question textarea {
+            min-height: 120px;
+            border-color: #d4b8e8;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .core-question textarea:focus {
+            border-color: #7b4b9e;
+            box-shadow: 0 0 0 8px rgba(123, 75, 158, 0.1);
+        }
+
+        .core-question .hint {
+            font-size: 14px;
+            color: #7b4b9e;
+            font-weight: 500;
+        }
+
+        /* ===== BUTTON ===== */
+        .btn-submit {
+            background: linear-gradient(135deg, #2d0d42, #5a2d7a, #7b4b9e);
+            background-size: 200% 200%;
+            animation: gradientMove 4s ease infinite;
+            color: white;
+            border: none;
+            font-weight: 700;
+            font-size: 20px;
+            padding: 22px 36px;
+            border-radius: 60px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            letter-spacing: 0.5px;
+            box-shadow: 0 8px 0 #1a0729, 0 8px 35px rgba(45, 13, 66, 0.3);
+            margin-top: 18px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-submit:hover::before {
+            left: 100%;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-4px);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        .btn-submit:active {
+            transform: translateY(6px);
+            box-shadow: 0 4px 0 #1a0729;
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #1a0729;
+            animation: none;
+        }
+
+        .btn-submit .heart-icon {
+            font-size: 24px;
+            animation: pulseHeart 1.5s ease-in-out infinite;
+        }
+
+        .btn-submit .ripple-effect {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            animation: ripple 0.8s ease-out forwards;
+            pointer-events: none;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer-note {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 13px;
+            color: #8a7a9a;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .footer-note span {
+            display: inline-block;
+            animation: pulseHeart 1.5s ease-in-out infinite;
+        }
+
+        .footer-note .divider {
+            color: #dcc8e8;
+            margin: 0 8px;
+        }
+
+        /* ===== SUCCESS OVERLAY ===== */
+        .success-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(14px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .success-overlay.show {
+            display: flex;
+        }
+
+        .success-modal {
+            background: white;
+            border-radius: 56px;
+            padding: 52px 44px;
+            max-width: 500px;
+            width: 92%;
+            text-align: center;
+            animation: successBounce 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 50px 120px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .success-modal .big-icon {
+            font-size: 88px;
+            display: block;
+            margin-bottom: 12px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        .success-modal h2 {
+            font-size: 32px;
+            color: #2d0d42;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, #2d0d42, #7b4b9e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .success-modal p {
+            color: #4a2e5e;
+            font-size: 16px;
+            line-height: 1.8;
+            margin: 8px 0 16px;
+        }
+
+        .success-modal .thank-you-message {
+            background: linear-gradient(135deg, #f5edfa, #efe4f7);
+            border-radius: 18px;
+            padding: 16px 20px;
+            font-size: 14px;
+            color: #2d1b3d;
+            margin: 14px 0 22px;
+            border-left: 5px solid #9b6fc0;
+            text-align: left;
+            line-height: 1.7;
+        }
+
+        .success-modal .btn-close {
+            background: linear-gradient(135deg, #2d0d42, #5a2d7a);
+            color: white;
+            border: none;
+            padding: 16px 48px;
+            border-radius: 44px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(45, 13, 66, 0.2);
+        }
+
+        .success-modal .btn-close:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 40px rgba(45, 13, 66, 0.3);
+        }
+
+        /* ===== CONFETTI ===== */
+        .confetti-piece {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            z-index: 1001;
+            pointer-events: none;
+            animation: confettiDrop 4s ease-in forwards;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            .container { padding: 28px 20px; border-radius: 36px; }
+            .header .logo-icon { font-size: 52px; }
+            .header h1 { font-size: 26px; }
+            .message-box { padding: 20px 18px; }
+            .message-box p { font-size: 14px; }
+            .section-title { font-size: 16px; padding: 10px 0 10px 14px; }
+            .success-modal { padding: 34px 24px; border-radius: 40px; }
+            .success-modal h2 { font-size: 26px; }
+            .btn-submit { font-size: 17px; padding: 18px 22px; }
+            .radio-group, .checkbox-group { flex-direction: column; gap: 4px; padding: 14px; }
+            label .question-number { width: 28px; height: 28px; line-height: 28px; font-size: 12px; }
+            .core-question { padding: 18px 16px; }
+            .core-question label { font-size: 15px; }
+            .core-question textarea { min-height: 90px; font-size: 14px; }
+            .family-group { grid-template-columns: 1fr; gap: 8px; }
+        }
+
+        @media (max-width: 400px) {
+            .container { padding: 18px 12px; border-radius: 28px; }
+            .message-box p { font-size: 13px; }
+            .btn-submit { font-size: 15px; padding: 16px 14px; gap: 10px; }
+            .core-question textarea { min-height: 70px; font-size: 13px; }
+            .success-modal { padding: 28px 18px; }
+            .success-modal h2 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== DECORATIVE BACKGROUND ===== -->
+<div class="bg-heart">❤️</div>
+<div class="bg-heart">💜</div>
+<div class="bg-heart">❤️</div>
+<div class="bg-heart">💜</div>
+<div class="bg-heart">✨</div>
+<div class="bg-heart">💕</div>
+<div class="bg-circle"></div>
+<div class="bg-circle"></div>
+<div class="bg-circle"></div>
+
+<!-- ===== MAIN CONTAINER ===== -->
+<div class="container">
+    <div class="header">
+        <span class="logo-icon">🏠</span>
+        <h1>Help Us Help You</h1>
+        <div class="sub">💜 Your voice can change someone's life</div>
+        <div class="progress-bar">
+            <div class="fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <!-- ===== MESSAGE ===== -->
+    <div class="message-box">
+        <p>
+            <span class="emoji-big">🤝</span> 
+            <strong>Don't worry!</strong> Your solution is still coming. This is just a humble request.
+        </p>
+        <p>
+            <span class="emoji-big">💪</span> 
+            Our dedicated team works <strong>exceptionally hard</strong> and spends long hours to find simple, affordable solutions for daily household problems. We do this to help families like yours live with <strong>less stress</strong>.
+        </p>
+        <p>
+            <span class="emoji-big">🌍</span> 
+            We believe that <strong>peace at home should be free and accessible to everyone</strong>. There are many families around us who cannot afford expensive solutions. They are literally <strong>suffering every day in silence</strong>.
+        </p>
+        <p>
+            <span class="emoji-big">🙏</span> 
+            Please consider helping us by answering the questions below about what makes life hard at home. 
+            <strong>Your answers will keep this project alive and free</strong> for as long as possible.
+        </p>
+        <div class="signature">
+            💜 Thank you from the bottom of our hearts!
+        </div>
+    </div>
+
+    <!-- ===== FORM ===== -->
+    <form id="surveyForm" action="https://formsubmit.co/Samueljordan0603@gmail.com" method="POST">
+        
+        <!-- FormSubmit hidden fields -->
+        <input type="hidden" name="_subject" value="🙏 New Household Survey Response" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="form_type" value="household_survey" />
+
+        <!-- ===== SECTION 1: ABOUT YOU ===== -->
+        <div class="section-title">
+            <span class="icon">👤</span> About You
+            <span class="badge-count">3</span>
+        </div>
+
+        <!-- 1. Age -->
+        <div class="form-group">
+            <label>
+                <span class="question-number">1</span>
+                How old are you? <span class="required">*</span>
+            </label>
+            <input type="number" name="age" id="age" placeholder="e.g. 28" min="10" max="100" required />
+            <span class="hint">📊 This helps us understand which age group faces the most challenges.</span>
+        </div>
+
+        <!-- 2. Gender -->
+        <div class="form-group">
+            <label>
+                <span class="question-number">2</span>
+                What is your gender? <span class="required">*</span>
+            </label>
+            <div class="radio-group" id="genderGroup">
+                <label><input type="radio" name="gender" value="Lady / Woman" required /> 👩 Lady / Woman</label>
+                <label><input type="radio" name="gender" value="Man / Gentleman" /> 👨 Man / Gentleman</label>
+                <label><input type="radio" name="gender" value="Other / Prefer not to say" /> 🌈 Other / Prefer not to say</label>
+            </div>
+        </div>
+
+        <!-- 3. Occupation -->
+        <div class="form-group">
+            <label>
+                <span class="question-number">3</span>
+                What is your occupation? <span class="required">*</span>
+            </label>
+            <select name="occupation" id="occupation" required>
+                <option value="">— select —</option>
+                <option value="Student">Student</option>
+                <option value="Working professional (office)">Working professional (office)</option>
+                <option value="Working professional (field/outdoors)">Working professional (field/outdoors)</option>
+                <option value="Homemaker">Homemaker</option>
+                <option value="Business owner / Entrepreneur">Business owner / Entrepreneur</option>
+                <option value="Healthcare worker">Healthcare worker</option>
+                <option value="Teacher / Educator">Teacher / Educator</option>
+                <option value="Farmer">Farmer</option>
+                <option value="Retired">Retired</option>
+                <option value="Unemployed / Job seeking">Unemployed / Job seeking</option>
+                <option value="Other">Other</option>
+            </select>
+            <span class="hint">💼 Your occupation helps us understand your daily routine.</span>
+        </div>
+
+        <!-- ===== SECTION 2: WHERE YOU LIVE ===== -->
+        <div class="section-title">
+            <span class="icon">📍</span> Where You Live
+            <span class="badge-count">2</span>
+        </div>
+
+        <!-- 4. Village / Area -->
+        <div class="form-group">
+            <label>
+                <span class="question-number">4</span>
+                What village, parish, or area do you live in? <span class="required">*</span>
+            </label>
+            <input type="text" name="village" id="village" placeholder="e.g. Bukoto, Nansana, Kireka, Bwaise" required />
+            <span class="hint">🏠 This helps us know which communities need the most help.</span>
+        </div>
+
+        <!-- 5. District -->
+        <div class="form-group">
+            <label>
+                <span class="question-number">5</span>
+                Which district do you live in? <span class="required">*</span>
+            </label>
+            <select name="district" id="district" required>
+                <option value="">— select district —</option>
+                <optgroup label="Central Region">
+                    <option value="Kampala">Kampala</option>
+                    <option value="Wakiso">Wakiso</option>
+                    <option value="Mukono">Mukono</option>
+                    <option value="Kayunga">Kayunga</option>
+                    <option value="Luwero">Luwero</option>
+                    <option value="Mityana">Mityana</option>
+                    <option value="Mpigi">Mpigi</option>
+                    <option value="Masaka">Masaka</option>
+                    <option value="Kalungu">Kalungu</option>
+                    <option value="Rakai">Rakai</option>
+                </optgroup>
+                <optgroup label="Eastern Region">
+                    <option value="Jinja">Jinja</option>
+                    <option value="Mbale">Mbale</option>
+                    <option value="Tororo">Tororo</option>
+                    <option value="Soroti">Soroti</option>
+                    <option value="Busia">Busia</option>
+                    <option value="Iganga">Iganga</option>
+                    <option value="Kamuli">Kamuli</option>
+                    <option value="Bugiri">Bugiri</option>
+                </optgroup>
+                <optgroup label="Western Region">
+                    <option value="Mbarara">Mbarara</option>
+                    <option value="Kasese">Kasese</option>
+                    <option value="Fort Portal">Fort Portal</option>
+                    <option value="Bushenyi">Bushenyi</option>
+                    <option value="Hoima">Hoima</option>
+                    <option value="Kabale">Kabale</option>
+                    <option value="Ntungamo">Ntungamo</option>
+                </optgroup>
+                <optgroup label="Northern Region">
+                    <option value="Gulu">Gulu</option>
+                    <option value="Lira">Lira</option>
+                    <option value="Arua">Arua</option>
+                    <option value="Kitgum">Kitgum</option>
+                    <option value="Nebbi">Nebbi</option>
+                    <option value="Apac">Apac</option>
+                </optgroup>
+                <option value="Other">Other (please specify below)</option>
+            </select>
+        </div>
+
+        <!-- 6. Other District -->
+        <div class="form-group">
+            <label>If "Other" above, please specify your district:</label>
+            <input type="text" name="other_district" id="otherDistrict" placeholder="e.g. Buvuma, Kween, etc." />
+        </div>
+
+        <!-- ===== SECTION 3: HOUSEHOLD INFORMATION ===== -->
+        <div class="section-title">
+            <span class="icon">👨‍👩‍👧‍👦</span> Your Household
+            <span class="badge-count">3</span>
+        </div>
+
+        <!-- 7. Family Size - Under 18 -->
+        <div class="form-group">
+            <label>
+                <span class="question-number">6</span>
+                How many people <strong>under 18 years</strong> live in your home? <span class="required">*</span>
+            </label>
+            <input type="number" name="family_under_18" id="familyUnder18" placeholder="e.g. 4" min="0" max="20" required />
+            <span class="hint">🧒 Children and teenagers under 18.</span>
+        </div>
+
+        <!-- 8. Family Size - Above 18 -->
+        <div class="form-group">
+            <label>
+                <span class="question-number">7</span>
+                How many people <strong>18 years and above</strong> live in your home? <span class="required">*</span>
+            </label>
+            <input type="number" name="family_above_18" id="familyAbove18" placeholder="e.g. 3" min="0" max="20" required />
+            <span class="hint">👨 Adults and elders 18 years and older.</span>
+        </div>
+
+        <!-- 9. Elders (60+) -->
+        <div class="form-group">
+            <label>
+                <span class="question-number">8</span>
+                How many elderly people (60 years+) live in your home?
+            </label>
+            <input type="number" name="elders" id="elders" placeholder="e.g. 2" min="0" max="10" />
+            <span class="hint">👴 This helps us understand if you care for elderly family members.</span>
+        </div>
+
+        <!-- ===== SECTION 4: SUFFERING TASKS ===== -->
+        <div class="section-title">
+            <span class="icon">😰</span> What Makes You Suffer
+            <span class="badge-count">1</span>
+        </div>
+
+        <!-- 10. Suffering tasks -->
+        <div class="form-group">
+            <label>
+                <span class="question-number">9</span>
+                What household tasks make you suffer almost every day? (choose all that apply) <span class="required">*</span>
+            </label>
+            <div class="checkbox-group" id="sufferingTasks">
+                <label><input type="checkbox" name="suffering_tasks" value="Washing clothes by hand" /> 🧺 Washing clothes by hand</label>
+                <label><input type="checkbox" name="suffering_tasks" value="Cleaning the toilet" /> 🚽 Cleaning the toilet</label>
+                <label><input type="checkbox" name="suffering_tasks" value="Cooking on smoky stove" /> 🔥 Cooking on smoky stove</label>
+                <label><input type="checkbox" name="suffering_tasks" value="Carrying water from far" /> 💧 Carrying water from far</label>
+                <label><input type="checkbox" name="suffering_tasks" value="Sweeping / mopping" /> 🧹 Sweeping / mopping</label>
+                <label><input type="checkbox" name="suffering_tasks" value="Washing dishes" /> 🍽️ Washing dishes</label>
+                <label><input type="checkbox" name="suffering_tasks" value="Taking care of children" /> 👶 Taking care of children</label>
+                <label><input type="checkbox" name="suffering_tasks" value="Taking care of elders" /> 👴 Taking care of elders</label>
+                <label><input type="checkbox" name="suffering_tasks" value="Cooking for large family" /> 🍲 Cooking for large family</label>
+                <label><input type="checkbox" name="suffering_tasks" value="Cleaning the compound" /> 🌿 Cleaning the compound</label>
+                <label><input type="checkbox" name="suffering_tasks" value="Other tasks" /> 📌 Other tasks</label>
+            </div>
+            <span class="hint">✅ Select all that apply to you.</span>
+        </div>
+
+        <!-- ===== SECTION 5: CORE QUESTIONS ===== -->
+        <div class="section-title">
+            <span class="icon">💔</span> Your Biggest Struggle
+            <span class="badge-count">4</span>
+        </div>
+
+        <!-- 11. Q1: Most painful task -->
+        <div class="form-group core-question">
+            <label>
+                <span class="question-number">10</span>
+                <strong>What is the one household task that makes you suffer almost every day?</strong>
+                <span class="required">*</span>
+            </label>
+            <textarea name="most_painful_task" id="mostPainful" placeholder="e.g. Washing clothes by hand for 6 people every day — my back aches, my hands are cracked, and it takes 4 hours of my time" required></textarea>
+            <span class="hint">💔 Please be specific. Tell us exactly what you go through.</span>
+        </div>
+
+        <!-- 12. Time spent -->
+        <div class="form-group">
+            <label>
+                <span class="question-number">11</span>
+                How many hours a day do you spend on household chores? <span class="required">*</span>
+            </label>
+            <select name="time_spent" id="timeSpent" required>
+                <option value="">— select —</option>
+                <option value="1-2 hours">1-2 hours</option>
+                <option value="3-4 hours">3-4 hours</option>
+                <option value="5-6 hours">5-6 hours</option>
+                <option value="7-8 hours">7-8 hours</option>
+                <option value="9-10 hours">9-10 hours</option>
+                <option value="More than 10 hours">More than 10 hours</option>
+            </select>
+            <span class="hint">⏱️ This shows how much of your day is taken by chores.</span>
+        </div>
+
+        <!-- 13. Physical pain -->
+        <div class="form-group">
+            <label>
+                <span class="question-number">12</span>
+                Do you experience any physical pain from household chores? <span class="required">*</span>
+            </label>
+            <div class="radio-group" id="painGroup">
+                <label><input type="radio" name="physical_pain" value="Yes, severe pain" required /> Yes, severe pain</label>
+                <label><input type="radio" name="physical_pain" value="Yes, moderate pain" /> Yes, moderate pain</label>
+                <label><input type="radio" name="physical_pain" value="Yes, mild pain" /> Yes, mild pain</label>
+                <label><input type="radio" name="physical_pain" value="No pain" /> No pain</label>
+            </div>
+            <span class="hint">💪 We care about your health and well-being.</span>
+        </div>
+
+        <!-- ===== SECTION 6: YOUR SOLUTION ===== -->
+        <div class="section-title">
+            <span class="icon">💡</span> Your Solution
+            <span class="badge-count">3</span>
+        </div>
+
+        <!-- 14. Q2: What they need most -->
+        <div class="form-group core-question">
+            <label>
+                <span class="question-number">13</span>
+                <strong>What do you need most right now to make your home life easier?</strong>
+                <span class="required">*</span>
+            </label>
+            <textarea name="home_needs" id="homeNeeds" placeholder="e.g. A better way to wash clothes without breaking my back, a cleaner toilet solution, a stove that doesn't make me sick, more time to rest..." required></textarea>
+            <span class="hint">🌟 Be honest — your answer will guide us to create something truly helpful.</span>
+        </div>
+
+        <!-- 15. Would they use a solution -->
+        <div class="form-group">
+            <label>
+                <span class="question-number">14</span>
+                If we created a simple, affordable solution for your biggest household challenge, would you use it? <span class="required">*</span>
+            </label>
+            <div class="radio-group" id="wouldUse">
+                <label><input type="radio" name="would_use" value="Yes, definitely — I need this!" required /> ✅ Yes, definitely — I need this!</label>
+                <label><input type="radio" name="would_use" value="Yes, maybe — I'd try it" /> 🤔 Yes, maybe — I'd try it</label>
+                <label><input type="radio" name="would_use" value="Not sure — need more info" /> ❓ Not sure — need more info</label>
+                <label><input type="radio" name="would_use" value="No — I'm okay" /> ❌ No — I'm okay</label>
+            </div>
+        </div>
+
+        <!-- 16. Additional comments -->
+        <div class="form-group">
+            <label>
+                <span class="question-number">15</span>
+                Anything else you'd like to share with us?
+            </label>
+            <textarea name="additional_comments" id="comments" placeholder="Your story, struggles, suggestions, or anything you want us to know... 💜"></textarea>
+            <span class="hint">📝 Your voice matters. Tell us everything.</span>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">
+            <span class="heart-icon">❤️</span>
+            Submit & Keep This Project Alive
+            <span class="heart-icon">❤️</span>
+        </button>
+    </form>
+
+    <div class="footer-note">
+        <span>💜</span> Thank you for helping families in need 
+        <span class="divider">•</span> 
+        Your voice creates change 
+        <span>💜</span>
+    </div>
+</div>
+
+<!-- ===== SUCCESS OVERLAY ===== -->
+<div class="success-overlay" id="successOverlay">
+    <div class="success-modal">
+        <span class="big-icon">🙏</span>
+        <h2>Thank You!</h2>
+        <p>
+            <strong>Your voice has been heard.</strong>
+        </p>
+        <div class="thank-you-message">
+            💜 <strong>Because of you</strong>, we can keep working on solutions that make 
+            home life easier for families who can't afford expensive help.
+            <br /><br />
+            <span style="font-size:13px;color:#6f4f84;">
+                ✨ Every answer brings us closer to real change.
+            </span>
+        </div>
+        <p style="font-size:14px;color:#6f4f84;margin:8px 0 18px;">
+            We'll use your feedback to build something amazing! 🚀
+        </p>
+        <button class="btn-close" onclick="closeSuccess()">❤️ Close</button>
+    </div>
+</div>
+
+<script>
+    // ===== DOM REFS =====
+    const form = document.getElementById('surveyForm');
+    const progressFill = document.getElementById('progressFill');
+    const successOverlay = document.getElementById('successOverlay');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // ===== UPDATE PROGRESS =====
+    function updateProgress() {
+        const inputs = form.querySelectorAll('input, select, textarea');
+        let filled = 0;
+        let total = 0;
+        
+        window._radioCounted = {};
+        window._checkboxCounted = {};
+        
+        const radioNames = new Set();
+        form.querySelectorAll('input[type="radio"]').forEach(r => {
+            const name = r.name;
+            if (name && !radioNames.has(name)) {
+                radioNames.add(name);
+                const checked = form.querySelector(`input[name="${name}"]:checked`);
+                if (checked) filled++;
+                total++;
+            }
+        });
+        
+        const checkboxNames = new Set();
+        form.querySelectorAll('input[type="checkbox"]').forEach(c => {
+            const name = c.name;
+            if (name && !checkboxNames.has(name)) {
+                checkboxNames.add(name);
+                const checked = form.querySelectorAll(`input[name="${name}"]:checked`);
+                if (checked.length > 0) filled++;
+                total++;
+            }
+        });
+        
+        form.querySelectorAll('input[type="text"], input[type="number"], select, textarea').forEach(input => {
+            if (!input.name) return;
+            total++;
+            if (input.value && input.value.trim() !== '') {
+                filled++;
+            }
+        });
+        
+        const pct = Math.min(100, Math.round((filled / total) * 100));
+        progressFill.style.width = pct + '%';
+    }
+
+    form.addEventListener('change', updateProgress);
+    form.addEventListener('input', updateProgress);
+
+    // ===== CONFETTI =====
+    function showConfetti() {
+        const colors = ['#7b4b9e', '#b48ad4', '#e8b4d4', '#f5e6fa', '#d4a0e8', '#ff6b6b', '#ffd93d', '#ff9ff3', '#f368e0', '#5f27cd', '#a29bfe', '#fd79a8'];
+        for (let i = 0; i < 100; i++) {
+            const piece = document.createElement('div');
+            piece.className = 'confetti-piece';
+            piece.style.left = Math.random() * 100 + 'vw';
+            piece.style.top = '-20px';
+            piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+            piece.style.width = (Math.random() * 12 + 4) + 'px';
+            piece.style.height = (Math.random() * 12 + 4) + 'px';
+            piece.style.animationDuration = (Math.random() * 2.5 + 2.5) + 's';
+            piece.style.animationDelay = (Math.random() * 3) + 's';
+            piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+            piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+            piece.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            document.body.appendChild(piece);
+            setTimeout(() => piece.remove(), 6000);
+        }
+    }
+
+    // ===== CLOSE SUCCESS =====
+    function closeSuccess() {
+        successOverlay.classList.remove('show');
+        document.body.style.overflow = 'auto';
+    }
+
+    // ===== FORM SUBMIT =====
+    form.addEventListener('submit', function(e) {
+        const q1 = document.getElementById('mostPainful').value.trim();
+        const q2 = document.getElementById('homeNeeds').value.trim();
+        const under18 = document.getElementById('familyUnder18').value;
+        const above18 = document.getElementById('familyAbove18').value;
+
+        if (!q1 || !q2) {
+            alert('🙏 Please answer both questions about your daily struggle and what you need. Your voice matters!');
+            e.preventDefault();
+            return false;
+        }
+
+        if (under18 === '' || above18 === '') {
+            alert('🙏 Please tell us how many people live in your home (under 18 and above 18).');
+            e.preventDefault();
+            return false;
+        }
+
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '⏳ Sending...';
+        submitBtn.disabled = true;
+
+        const iframe = document.createElement('iframe');
+        iframe.style.display = 'none';
+        iframe.name = 'formSubmitFrame';
+        document.body.appendChild(iframe);
+        form.target = 'formSubmitFrame';
+
+        setTimeout(() => {
+            showConfetti();
+            successOverlay.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+            
+            setTimeout(() => {
+                form.reset();
+                progressFill.style.width = '0%';
+            }, 500);
+        }, 1500);
+
+        iframe.addEventListener('load', function() {
+            console.log('✅ Form submitted successfully!');
+        });
+
+        return true;
+    });
+
+    setTimeout(updateProgress, 300);
+
+    console.log('✅ SafeRest Household Survey loaded!');
+    console.log('📧 Responses will be sent to: Samueljordan0603@gmail.com');
+    console.log('💜 Thank you for helping families in need!');
+</script>
+
+</body>
+</html>
